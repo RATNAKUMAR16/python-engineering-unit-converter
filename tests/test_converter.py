@@ -9,8 +9,8 @@ class ConverterTests(unittest.TestCase):
         self.assertAlmostEqual(convert(100, "cm", "m"), 1)
         self.assertAlmostEqual(convert(0, "C", "F"), 32)
         self.assertAlmostEqual(convert(1, "bar", "kPa"), 100)
-    def test_rejects_dimension_mismatch_and_nan(self):
-        with self.assertRaises(ValueError): convert(1, "m", "Pa")
-        with self.assertRaises(ValueError): convert(float("nan"), "m", "cm")
+    def test_rejects_dimension_mismatch_nan_and_absolute_zero(self):
+        for args in ((1, "m", "Pa"), (float("nan"), "m", "cm"), (-1, "K", "C")):
+            with self.assertRaises(ValueError): convert(*args)
 
 if __name__ == "__main__": unittest.main()

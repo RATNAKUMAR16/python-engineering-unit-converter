@@ -14,9 +14,9 @@ def convert(value: float, source: str, target: str) -> float:
         return value * _PRESSURE[source] / _PRESSURE[target]
     if source in {"C", "F", "K"} and target in {"C", "F", "K"}:
         celsius = value if source == "C" else (value - 32) * 5 / 9 if source == "F" else value - 273.15
-        result = celsius if target == "C" else celsius * 9 / 5 + 32 if target == "F" else celsius + 273.15
-        if target == "K" and result < 0: raise ValueError("temperature cannot be below absolute zero")
-        return result
+        if celsius < -273.15:
+            raise ValueError("temperature cannot be below absolute zero")
+        return celsius if target == "C" else celsius * 9 / 5 + 32 if target == "F" else celsius + 273.15
     raise ValueError("source and target must belong to the same supported dimension")
 
 
